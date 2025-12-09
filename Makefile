@@ -10,7 +10,7 @@ OBJ=obj/
 
 CC=gcc
 CFLAGS=-Wall -std=c11
-LFLAGS=-lrt
+LFLAGS=
 COMPILE=$(CC) $(CFLAGS)
 OBJS:=$(patsubst $(SRC)%.c, $(OBJ)%.o, $(wildcard $(SRC)*.c))
 

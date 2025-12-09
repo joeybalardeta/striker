@@ -80,23 +80,25 @@ void execute_option(uint32_t option) {
 
             printf("Running PERFT test:\n\n");
 
-            for (int i = 0; i <= max_depth; i++) {
-                uint32_t start_time, end_time, elapsed_time;
-                double elapsed_time_formatted;
-                
-                start_time = get_time_ns();
+            for (int i = 1; i <= max_depth; i++) {
+                uint64_t start_time = get_time_ns();
                 uint32_t moves = perft(game, i);
-                end_time = get_time_ns();
+                uint64_t end_time = get_time_ns();
 
-                elapsed_time = end_time - start_time;
-                elapsed_time_formatted = ((double) elapsed_time / 1000000);
-            
-                if (i < 3) {
-                    printf("Depth %d: %9u moves found | %.2fms\n", i, moves, elapsed_time_formatted);
+                double elapsed_ns = (double)(end_time - start_time);
+                double elapsed_ms = elapsed_ns / 1000000.0;
+                double elapsed_s = elapsed_ns / 1000000000.0;
+                
+                uint64_t pps = 0;
+                if (elapsed_s > 0.000000001) {
+                    pps = (uint64_t)((double)moves / elapsed_s);
+                }
+
+                if (elapsed_ms < 1000) {
+                    printf("Depth %d: %10u moves found | %8.2fms | %10llu pos/sec\n", i, moves, elapsed_ms, pps);
                 }
                 else {
-                    elapsed_time_formatted /= 1000;
-                    printf("Depth %d: %9u moves found | %.2fs\n", i, moves, elapsed_time_formatted);
+                    printf("Depth %d: %10u moves found | %8.2fs  | %10llu pos/sec\n", i, moves, elapsed_s, pps);
                 }
             }
             printf("\nPERFT test done.\n");
@@ -119,22 +121,24 @@ void execute_option(uint32_t option) {
             printf("Running PERFT test:\n\n");
 
             for (int i = 1; i <= max_depth; i++) {
-                uint32_t start_time, end_time, elapsed_time;
-                double elapsed_time_formatted;
-                
-                start_time = get_time_ns();
+                uint64_t start_time = get_time_ns();
                 uint32_t moves = perft(game, i);
-                end_time = get_time_ns();
+                uint64_t end_time = get_time_ns();
 
-                elapsed_time = end_time - start_time;
-                elapsed_time_formatted = ((double) elapsed_time / 1000000);
-            
-                if (i < 3) {
-                    printf("Depth %d: %9u moves found | %.2fms\n", i, moves, elapsed_time_formatted);
+                double elapsed_ns = (double)(end_time - start_time);
+                double elapsed_ms = elapsed_ns / 1000000.0;
+                double elapsed_s = elapsed_ns / 1000000000.0;
+                
+                uint64_t pps = 0;
+                if (elapsed_s > 0.000000001) {
+                    pps = (uint64_t)((double)moves / elapsed_s);
+                }
+
+                if (elapsed_ms < 1000) {
+                    printf("Depth %d: %10u moves found | %8.2fms | %10llu pos/sec\n", i, moves, elapsed_ms, pps);
                 }
                 else {
-                    elapsed_time_formatted /= 1000;
-                    printf("Depth %d: %9u moves found | %.2fs\n", i, moves, elapsed_time_formatted);
+                    printf("Depth %d: %10u moves found | %8.2fs  | %10llu pos/sec\n", i, moves, elapsed_s, pps);
                 }
             }
             printf("\nPERFT test done.\n");

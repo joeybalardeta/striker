@@ -50,11 +50,11 @@ uint32_t get_time_us() {
 
 
 // gets thread specific time
-uint32_t get_time_ns() {
+uint64_t get_time_ns() {
     struct timespec ts;
 
     if (clock_gettime(CLOCK_TYPE, &ts) == 0) {
-        return (ts.tv_sec * 1000000000) + ts.tv_nsec;
+        return ((uint64_t)ts.tv_sec * 1000000000) + ts.tv_nsec;
     } else {
         return 0;
     }
